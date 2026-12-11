@@ -52,7 +52,7 @@ void main() {
           home: LivingClueMapScreen(tileProvider: OfflineTiles())));
       await tester.pumpAndSettle();
       expect(layers.enabledIds, isEmpty);
-      await tester.tap(find.text('Camadas (0)'));
+      await tester.tap(find.text('Camadas (0/2)'));
       await tester.pumpAndSettle();
       final toggle = find.byType(Switch).last;
       expect(tester.widget<Switch>(toggle).value, isFalse);

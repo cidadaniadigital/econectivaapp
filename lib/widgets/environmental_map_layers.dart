@@ -1,3 +1,4 @@
+import 'package:unisinos_usp_app/widgets/environmental_layer_notice.dart';
 import 'package:unisinos_usp_app/controllers/living_clue/fauna_map_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -83,6 +84,7 @@ class EnvironmentalLayersPanel extends StatelessWidget {
                         icon: const Icon(Icons.close),
                         onPressed: () => Navigator.pop(context)),
                   ])),
+              EnvironmentalLayerNotice(controller: controller),
               if (controller.isLoading.value) const LinearProgressIndicator(),
               if (controller.errorMessage.value != null)
                 Padding(
@@ -256,6 +258,12 @@ class EnvironmentalMapControls extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Obx(() => Stack(children: [
         Positioned(
+            top: 112,
+            left: 12,
+            right: 12,
+            child: EnvironmentalLayerNotice(
+                controller: controller, showCount: false)),
+        Positioned(
             top: 12,
             right: 12,
             child:
@@ -263,8 +271,7 @@ class EnvironmentalMapControls extends StatelessWidget {
               FilledButton.icon(
                   onPressed: () => _panel(context),
                   icon: const Icon(Icons.layers_outlined),
-                  label: Text(
-                      'Camadas (${controller.activeLayers.length + ((fauna?.enabled ?? false) ? 1 : 0)})')),
+                  label: Text('Camadas (${controller.selectedCount}/2)')),
               if (controller.activeLayers.isNotEmpty)
                 FilledButton.tonalIcon(
                     onPressed: () => _legend(context),

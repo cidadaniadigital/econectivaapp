@@ -38,10 +38,15 @@ class _LivingClueMapScreenState extends State<LivingClueMapScreen> {
     if (mounted) setState(() {});
   }
 
-  void _toggleFauna(bool enabled) => _fauna.toggle(
-      enabled, _mapController.camera.zoom, _mapController.camera.visibleBounds);
+  void _toggleFauna(bool enabled) {
+    if (!_environmentalController.trySelectFauna(enabled)) return;
+    _fauna.toggle(enabled, _mapController.camera.zoom,
+        _mapController.camera.visibleBounds);
+  }
+
   @override
   void dispose() {
+    _environmentalController.trySelectFauna(false);
     _fauna.removeListener(_onFaunaChanged);
     _fauna.dispose();
     super.dispose();
