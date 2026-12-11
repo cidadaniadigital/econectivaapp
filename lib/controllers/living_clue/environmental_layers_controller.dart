@@ -20,6 +20,23 @@ class EnvironmentalLayersController extends GetxController {
   final enabledIds = <String>{}.obs;
   final opacities = <String, double>{}.obs;
   final selectedBaseMapId = 'osm'.obs;
+  final mapZoom = 13.0.obs;
+
+  void updateZoom(double zoom) {
+    if (mapZoom.value.floor() != zoom.floor()) mapZoom.value = zoom;
+  }
+
+  bool isBelowMinimumZoom(EnvironmentalLayerModel layer) =>
+      mapZoom.value < layer.minZoom;
+
+  List<EnvironmentalLayerModel> get visibleLayers =>
+      activeLayers.where((layer) => !isBelowMinimumZoom(layer)).toList();
+
+  String layerDescription(EnvironmentalLayerModel layer) =>
+      isBelowMinimumZoom(layer)
+          ? 'Aproxime o mapa para visualizar (zoom mínimo ${layer.minZoom}).'
+          : layer.description;
+
   final isLoading = false.obs;
   final RxnString errorMessage = RxnString();
 

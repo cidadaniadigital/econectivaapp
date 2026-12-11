@@ -43,7 +43,7 @@ class EnvironmentalMapTiles extends StatelessWidget {
                 userAgentPackageName: 'com.br.spotecnologia.uniusp_app')
           else
             _tiles(base),
-          ...controller.activeLayers.map((layer) => Opacity(
+          ...controller.visibleLayers.map((layer) => Opacity(
                 key: ValueKey('overlay-${layer.id}'),
                 opacity: controller.opacities[layer.id] ?? layer.defaultOpacity,
                 child: _tiles(layer),
@@ -108,7 +108,7 @@ class EnvironmentalLayersPanel extends StatelessWidget {
                               enabled: layer.available,
                               title: Text(layer.name),
                               subtitle: Text(layer.available
-                                  ? layer.description
+                                  ? controller.layerDescription(layer)
                                   : 'Temporariamente indisponível'))),
                     ])),
                 if (fauna != null)
@@ -154,7 +154,7 @@ class EnvironmentalLayersPanel extends StatelessWidget {
                                 : null)),
                     title: Text(layer.name),
                     subtitle: Text(layer.available
-                        ? layer.description
+                        ? controller.layerDescription(layer)
                         : 'Temporariamente indisponível'),
                     childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                     children: [

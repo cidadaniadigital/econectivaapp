@@ -587,6 +587,8 @@ class _LivingClueMapScreenState extends State<LivingClueMapScreen> {
                                   camera.zoom, camera.visibleBounds);
                           },
                           onMapEvent: (event) {
+                            _environmentalController
+                                .updateZoom(event.camera.zoom);
                             if (event is MapEventMoveEnd &&
                                 _controller.activeSearch.isEmpty &&
                                 !_repositionMode &&
